@@ -17,11 +17,12 @@ from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 ROOT, TEMPLATE, OUT = sys.argv[1:4]
+LANG = sys.argv[4] if len(sys.argv) > 4 else 'en'   # en or fr
 FONT = 'Century Gothic'
 BLUE, GREY, DARK, INK = RGBColor(0x02, 0x88, 0xD1), RGBColor(0x5E, 0x6F, 0x7C), RGBColor(0x01, 0x57, 0x9B), RGBColor(0, 0, 0)
 GREEN, RED, AMBER = RGBColor(0x2E, 0x7D, 0x32), RGBColor(0xC6, 0x28, 0x28), RGBColor(0xB2, 0x6A, 0x00)
 CARD, OKBG, BADBG, AMBG = RGBColor(0xF2, 0xF4, 0xF6), RGBColor(0xE8, 0xF5, 0xE9), RGBColor(0xFD, 0xEC, 0xEC), RGBColor(0xFF, 0xF4, 0xE0)
-FOOT = 'UNIKIN  |  DRC Vaccination Coverage Survey  |  Sankuru Province'
+FOOT = {'en': 'UNIKIN  |  DRC Vaccination Coverage Survey  |  Sankuru Province', 'fr': 'UNIKIN  |  Enquête de couverture vaccinale RDC  |  Province du Sankuru'}[LANG]
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 DEMO = pathlib.Path(ROOT, '04_Segment_protocol_demo', 'segment_protocol_demo.html').resolve().as_uri()
 VID = os.path.join(ROOT, '07_Videos')
@@ -152,11 +153,11 @@ def src(s, text, y=6.6):
 
 
 def still(sid, v):
-    out = os.path.join(STILL, f'{sid}_{v}_en.png')
+    out = os.path.join(STILL, f'{sid}_{v}_{LANG}.png')
     if not os.path.exists(out):
         prof = tempfile.mkdtemp()
         subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--hide-scrollbars', f'--user-data-dir={prof}', '--window-size=1280,720',
-                        '--virtual-time-budget=6000', f'--screenshot={out}', f'{DEMO}?video=1&s={sid}&v={v}&lang=en&final=1'],
+                        '--virtual-time-budget=6000', f'--screenshot={out}', f'{DEMO}?video=1&s={sid}&v={v}&lang={LANG}&final=1'],
                        check=True, capture_output=True)
     return out
 
@@ -171,14 +172,14 @@ def image_slide(n):
     s = prs.slides.add_slide(LAYOUT)
     for ph in list(s.placeholders):
         ph._element.getparent().remove(ph._element)
-    s.shapes.add_picture(os.path.join(PNG, f'en_{n:02d}.png'), 0, 0, prs.slide_width, prs.slide_height)
+    s.shapes.add_picture(os.path.join(PNG, f'{LANG}_{n:02d}.png'), 0, 0, prs.slide_width, prs.slide_height)
     return s
 
 
 SCN = [('basic', 'Basic canvassing', 'A, PSU 1', ['Segment 1 first', 'Target reached: finish the segment', 'Two revisits at most'], ['Starts near the road', 'Leaves Segment 1 half done', 'Replaces a refusal']),
        ('quota1', 'Target reached in Segment 1', 'A, PSU 1', ['Finish all of Segment 1', 'No Segment 2', 'Extra interviews are kept'], ['Leaves at the 6th interview', 'Houses never visited', 'Alert A11']),
-       ('flood', 'Flooded segment', 'D1, PSU 2', ['Stop and call', 'Supervisor approves: D1', 'Photo, source, approval'], ['Moves on without calling', 'No record, no code']),
-       ('empty', 'Uninhabited segment', 'C1', ['Walk all of it', '"Empty area" record + photo', 'Code C1'], ['Codes C from the track', '3 hidden houses missed']),
+       ('flood', 'Flooded segment', 'D1, PSU 2', ['Stop and call', 'Supervisor approves: D1', 'Photo only if safe (optional)'], ['Moves on without calling', 'No record, no code']),
+       ('empty', 'Uninhabited segment', 'C1', ['Walk all of it', '"Empty area" record', 'Code C1; photo optional'], ['Codes C from the track', '3 hidden houses missed']),
        ('river', 'Segment across the river', 'E3, PSU 2', ['Never cross unsafely', 'Call: code E3', 'Try again with a canoe'], ['Interviews the wrong segment', 'Alert A2']),
        ('danger', 'Insecurity', 'J + F1', ['Safety first: leave', 'Call the team chief', 'Code J + F1'], ['Carries on in the fight', 'Incident not reported']),
        ('swamp', 'Swamp in part of a segment', 'J + D2', ['Do the accessible part', 'Code J + D2', 'Supervisor approves'], ['Codes A anyway', 'Houses vanish from the data']),
@@ -187,15 +188,29 @@ SCN = [('basic', 'Basic canvassing', 'A, PSU 1', ['Segment 1 first', 'Target rea
        ('emptypsu', 'Entirely empty PSU', 'C1, PSU 5', ['Check on the ground', 'Coordination approves backup', 'Start backup at Segment 1'], ['Picks a village itself', 'Data cannot be used']),
        ('g1', 'Satellite image', 'G1, PSU 2', ['Decided before fieldwork', 'Team does not go'], ['Codes G to avoid a walk', 'A segment with 10 houses lost'])]
 
+SCN_FR = [("1. Parcours de base", ["Segment 1 d'abord", 'Cible atteinte : finir le segment', 'Deux revisites au plus'], ['Commence près de la route', 'Quitte le segment 1 à moitié', 'Remplace un refus']),
+          ('2. Cible atteinte dans le segment 1', ['Finir tout le segment 1', 'Pas de segment 2', 'Les entretiens en plus sont gardés'], ['Part à la 6e interview', 'Maisons jamais visitées', 'Alerte A11']),
+          ('3. Segment inondé', ["S'arrêter et appeler", 'Le superviseur approuve : D1', "Photo seulement si c'est sûr (facultative)"], ['Avance sans appeler', 'Ni fiche, ni code']),
+          ('4. Segment sans habitation', ['Le parcourir en entier', 'Fiche « zone vide »', 'Code C1 ; photo facultative'], ['Code C depuis la piste', '3 maisons cachées oubliées']),
+          ('5. Segment derrière la rivière', ['Ne jamais traverser sans sécurité', 'Appeler : code E3', 'Réessayer avec une pirogue'], ['Enquête le mauvais segment', 'Alerte A2']),
+          ('6. Insécurité pendant le travail', ["La sécurité d'abord : partir", "Appeler le chef d'équipe", 'Code J + F1'], ['Continue pendant la bagarre', 'Incident non signalé']),
+          ('7. Marais dans une partie du segment', ['Faire la partie accessible', 'Code J + D2', 'Le superviseur approuve'], ['Code A quand même', 'Des maisons disparaissent des données']),
+          ('8. Deux enquêteurs dans un PSU', ['Blocs écrits avant de partir', 'A = segment 1, B = segment 2', 'Chacun finit son segment'], ['Pas de blocs, mêmes segments', 'Saut vers un segment lointain', 'Comme dans la revue de juillet 2026']),
+          ('9. Cible non atteinte après tous les segments', ['Tous les segments faits', 'Code PSU 6', 'Jamais hors du PSU'], ['Va au village suivant', 'Alerte A1 : rejeté']),
+          ('10. PSU entièrement vide', ['Vérifier sur le terrain', 'La coordination approuve la réserve', 'Réserve : commencer au segment 1'], ['Choisit un village lui-même', 'Données inutilisables']),
+          ('11. Décision sur image satellite', ['Décidé avant le terrain', "L'équipe n'y va pas"], ['Code G pour éviter la marche', 'Un segment de 10 maisons perdu'])]
+if LANG == 'fr':
+    SCN = [(sc[0], f[0].split('. ', 1)[1], sc[2].replace('blocks', 'blocs'), f[1], f[2]) for sc, f in zip(SCN, SCN_FR)]
+
 for n in range(2, 48):
     if 21 <= n <= 42:
         i, v = (n - 21) // 2, ('correct', 'wrong')[(n - 21) % 2]
         sid, t, c, ok, bad = SCN[i]
         lst = ok if v == 'correct' else bad
-        label = 'RIGHT PRACTICE' if v == 'correct' else 'WHAT NOT TO DO'
+        label = {('en', 'correct'): 'RIGHT PRACTICE', ('en', 'wrong'): 'WHAT NOT TO DO', ('fr', 'correct'): 'BONNE PRATIQUE', ('fr', 'wrong'): 'À NE PAS FAIRE'}[(LANG, v)]
         s = new(f'{i + 1}. {t}', f'{label}  |  {c}')
         poster = still(sid, v)
-        mp4 = os.path.join(VID, f'{sid}_{v}_en.mp4')
+        mp4 = os.path.join(VID, f'{sid}_{v}_{LANG}.mp4')
         if os.path.exists(mp4):
             s.shapes.add_movie(mp4, Inches(0.5), Inches(1.85), Inches(9.0), Inches(5.06), poster_frame_image=poster, mime_type='video/mp4')
         else:

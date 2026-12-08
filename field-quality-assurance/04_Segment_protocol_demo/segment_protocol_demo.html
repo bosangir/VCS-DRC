@@ -155,7 +155,7 @@ const UI={
     A2:L("Toujours absent après deux revisites : non-contact","Still absent after two revisits: non-contact"),
     R:L("Refus : fiche, jamais remplacé","Refusal: record, never replaced"),
     V:L("Inoccupé ou non résidentiel : fiche quand même","Vacant or non-residential: record anyway"),
-    E:L("Fiche « zone vide » avec GPS et photo","\"Empty area\" record with GPS and photo"),
+    E:L("Fiche « zone vide » (photo facultative, si c'est sûr)","\"Empty area\" record (photo optional, if safe)"),
     M:L("Structure sans fiche (manquée)","Structure with no record (missed)")},
  segleg:{prog:L("Segment en cours","Segment in progress"),done:L("Segment épuisé et déclaré","Segment exhausted and declared"),
     coded:L("Segment codé sans entretien (C à G)","Segment coded without interviews (C to G)"),bad:L("Segment mal travaillé ou non codé","Segment worked wrongly or not coded")},
@@ -300,14 +300,14 @@ scen({id:'flood',title:L("Segment inondé","Flooded segment"),codes:'D1 · PSU 2
  situ:L("La route vers le segment 2 est coupée par l'eau.","The road to Segment 2 is cut off by water."),
  cfg:{seed:31,counts:{1:8,2:8,3:10},terrain:{2:'flood'},out:{1:['N','C','N','V','C','N','R','N'],3:['N','C','C','N','C','N','C','Y','N','N']}},
  rules:{correct:[L("L'enquêteur s'arrête et appelle : il ne décide jamais seul.","The enumerator stops and calls: never decides alone."),
-   L("Le superviseur autorise le saut, code D1 + photo + source + visa.","The supervisor authorises the skip: code D1 + photo + source + approval."),
+   L("Le superviseur autorise le saut : code D1 + source + visa. Photo facultative, si c'est sûr.","The supervisor authorises the skip: code D1 + source + approval. Photo optional, if safe."),
    L("DQM informé le jour même ; PSU code 2.","DQM told the same day; PSU code 2.")],
   wrong:[L("Sauter un segment sans appel ni fiche = prohibé.","Skipping a segment with no call and no record = prohibited."),
    L("Le segment reste sans code : la carte ne s'explique pas.","The segment has no code: the map cannot be explained.")]},
  correct(p){const b=new Bld(p);b.arrive();b.enter(1).sweep(1).declare(1,'A');b.next(2);
    b.add({t:'move',to:entry(p.segs[2]),nav:true});b.say(L("Segment 2 : l'eau couvre la piste. L'enquêteur s'arrête au bord.","Segment 2: water covers the track. The enumerator stops at the edge."),'warn');
-   b.photo();b.call('sup',L("Segment 2 inondé, la piste est coupée. Photo prise.","Segment 2 flooded, track cut. Photo taken."));
-   b.reply('sup',L("N'entrez pas. Code D1, photo PH1, source SRC1, j'approuve (VR1). J'informe le DQM. Passez au segment 3.","Do not enter. Code D1, photo PH1, source SRC1, I approve (VR1). I'll tell the DQM. Go to Segment 3."));
+   b.photo();b.call('sup',L("Segment 2 inondé, la piste est coupée.","Segment 2 flooded, track cut."));
+   b.reply('sup',L("N'entrez pas. Code D1, source SRC1, j'approuve (VR1). J'informe le DQM. Passez au segment 3.","Do not enter. Code D1, source SRC1, I approve (VR1). I'll tell the DQM. Go to Segment 3."));
    b.code(2,'D1',L("inondation · SH2 · DU1","flooding · SH2 · DU1"));b.note(L("Segment 2 : D1, saut autorisé par le superviseur, DQM informé.","Segment 2: D1, skip authorised by the supervisor, DQM informed."));
    b.next(3);b.enter(3).sweep(3).declare(3,'A');
    b.psuCode('2',L("Selon le protocole, un segment inaccessible sauté","According to the protocol, one inaccessible segment skipped"));
@@ -316,7 +316,7 @@ scen({id:'flood',title:L("Segment inondé","Flooded segment"),codes:'D1 · PSU 2
    b.add({t:'move',to:entry(p.segs[2]),nav:true});b.warn(L("ERREUR : l'enquêteur voit l'eau et part au segment 3 sans appeler personne.","ERROR: the enumerator sees the water and goes to Segment 3 without calling anyone."));
    b.code(2,'?',null,'bad');b.enter(3).sweep(3).declare(3,'A');
    b.psuCode('?',L("Incohérent : segment 2 sans code ni visa","Inconsistent: Segment 2 has no code and no approval"),true);
-   b.say(L("Revue des cartes : segment 2 sans point GPS ni code. Le DQM ne peut pas savoir s'il y avait des enfants.","Map review: Segment 2 has no GPS point and no code. The DQM cannot tell whether children lived there."),'warn');return b.done()}});
+   b.say(L("Revue : segment 2 sans fiche ni code. Le DQM ne peut pas savoir s'il y avait des enfants.","Review: Segment 2 has no record and no code. The DQM cannot tell whether children lived there."),'warn');return b.done()}});
 
 // 4 ------------------------------------------------------------------ uninhabited C1
 scen({id:'empty',title:L("Segment sans habitation","Uninhabited segment"),codes:'C1 · PSU 1',
@@ -324,12 +324,12 @@ scen({id:'empty',title:L("Segment sans habitation","Uninhabited segment"),codes:
  cfg:{seed:41,counts:{1:8,2:0,3:11},terrain:{2:'empty'},out:{1:['N','C','N','A','C','V','N','N'],3:['C','N','C','N','N','C','Y','C','N','N','N']},sec:{'1:3':['A','C']}},
  wrongcfg:{seed:41,counts:{1:8,2:0,3:11},terrain:{2:'empty'},hidden:{2:3},out:{1:['N','C','N','A','C','V','N','N'],3:['C','N','C','N','N','C','Y','C','N','N','N']},sec:{'1:3':['A','C']}},
  rules:{correct:[L("On parcourt tout le segment, même s'il semble vide.","Walk the whole segment, even if it looks empty."),
-   L("Une fiche « zone vide » avec GPS et photo prouve la vérification.","An \"empty area\" record with GPS and photo proves the check."),
+   L("Une fiche « zone vide » prouve la vérification. Photo facultative, si c'est sûr.","An \"empty area\" record proves the check. Photo optional, if safe."),
    L("Code C1 : aucune habitation trouvée.","Code C1: no dwelling found.")],
   wrong:[L("Coder C depuis la piste, sans y aller, est faux.","Coding C from the track, without going in, is wrong."),
-   L("Sans point GPS dans le segment, le code devient I (inconnu).","With no GPS point in the segment, the code becomes I (unknown).")]},
+   L("Sans fiche dans le segment, le code devient I (inconnu).","With no record in the segment, the code becomes I (unknown).")]},
  correct(p){const b=new Bld(p);b.arrive();b.enter(1).sweep(1).declare(1,'A');b.next(2);b.enter(2);
-   b.walk(2);b.photo();b.erec(2);b.code(2,'C1',L("aucune habitation · SRC1 · PH1","no dwelling · SRC1 · PH1"));
+   b.walk(2);b.photo();b.erec(2);b.code(2,'C1',L("aucune habitation · SRC1","no dwelling · SRC1"));
    b.say(L("Segment 2 parcouru en entier : aucune habitation. Fiche « zone vide », code C1.","Segment 2 walked in full: no dwelling. \"Empty area\" record, code C1."),'good');
    b.next(3);b.enter(3).sweep(3).declare(3,'A');b.revisits([1,3]);
    b.psuCode('1',L("Conduit selon le protocole","Conducted according to the protocol"));return b.done()},
@@ -458,14 +458,14 @@ scen({id:'emptypsu',title:L("PSU entièrement vide","Entirely empty PSU"),codes:
  cfg:{seed:101,num:[[3,1,5],[6,2,4]],x0:50,y0:40,cw:185,rh:220,terrain:{1:'empty',2:'empty',3:'forest',4:'forest',5:'forest',6:'empty'},counts:{1:0,2:0,3:0,4:0,5:0,6:0},label:'PSU 065'},
  backup:{seed:102,num:[[2,1,4],[3,5,6]],x0:50,y0:40,cw:185,rh:220,counts:{1:12,2:8},label:'PSU 10065',
       out:{1:['N','C','N','C','V','N','C','N','C','Y','C','N'],2:['N','C','C','N','N','V','N','C']}},
- rules:{correct:[L("On vérifie sur le terrain (segments 1 et 2), photos et GPS.","Check on the ground (Segments 1 and 2), photos and GPS."),
+ rules:{correct:[L("On vérifie sur le terrain (segments 1 et 2). Photo facultative, si c'est sûr.","Check on the ground (Segments 1 and 2). Photo optional, if safe."),
    L("Le superviseur vient vérifier ; la Coordination approuve la réserve.","The supervisor comes to check; Coordination approves the backup."),
    L("PSU code 5 + C1 ; l'équipe va à la PSU de réserve 10065 et commence par son segment 1.","PSU code 5 + C1; the team goes to backup PSU 10065 and starts with its Segment 1.")],
   wrong:[L("Choisir soi-même un village voisin à la place.","Choosing a nearby village instead, on one's own."),
    L("Remplacement non approuvé : les données ne sont pas utilisables.","Unapproved replacement: the data cannot be used.")]},
  correct(p,P2){const b=new Bld(p);b.arrive();b.say(L("Aucune toiture visible. On vérifie quand même, segment 1 d'abord.","No roof in sight. Check anyway, Segment 1 first."));
    b.enter(1);b.walk(1);b.photo();b.erec(1);b.code(1,'C1');b.enter(2);b.walk(2);b.photo();b.erec(2);b.code(2,'C1');
-   b.call('sup',L("Segments 1 et 2 vides, le reste est de la forêt. Photos prises.","Segments 1 and 2 empty, the rest is forest. Photos taken."));
+   b.call('sup',L("Segments 1 et 2 vides, le reste est de la forêt.","Segments 1 and 2 empty, the rest is forest."));
    b.reply('sup',L("Je viens vérifier (SRC2). PSU sans habitation : je demande la réserve à la Coordination.","I'm coming to check (SRC2). PSU with no dwelling: I'll ask Coordination for the backup."));
    b.call('coord',L("PSU 065 : aucune habitation, vérifiée par le superviseur.","PSU 065: no dwelling, checked by the supervisor."));
    b.reply('coord',L("Remplacement approuvé (VR2) : PSU de réserve 10065. Code PSU 5 + C1.","Replacement approved (VR2): backup PSU 10065. PSU code 5 + C1."));
@@ -633,10 +633,10 @@ function run(s,instant,cb){
     case 'photo':{const a=ag(s.a);const c=el('circle',{cx:a.pos.x,cy:a.pos.y+4,r:4,fill:'none',stroke:'#f5c400','stroke-width':3},G.fx);
       el('rect',{x:a.pos.x+8,y:a.pos.y-2,width:14,height:10,rx:2,fill:'#12305a'},G.mark);el('circle',{cx:a.pos.x+15,cy:a.pos.y+3,r:2.5,fill:'#fff'},G.mark);
       if(!instant){let r=4;const iv=setInterval(()=>{r+=4;c.setAttribute('r',r);c.setAttribute('opacity',Math.max(0,1-r/40));if(r>40){clearInterval(iv);c.remove()}},30)}else c.remove();
-      log(tx(L("Photo géolocalisée prise (PH1).","Geotagged photo taken (PH1).")),'');return cb(instant?0:d*.8)}
-    case 'erec':{const p=s.at;const g=el('g',{},G.mark);el('path',{d:`M${p.x} ${p.y} l-7 -13 a8 8 0 1 1 14 0 z`,fill:'#1d4a85'},g);el('circle',{cx:p.x,cy:p.y-17,r:3,fill:'#fff'},g);
+      log(tx(L("Photo prise : facultative, seulement si c'est sûr.","Photo taken: optional, only if safe.")),'');return cb(instant?0:d*.8)}
+    case 'erec':{const p=s.at;const g=el('g',{},G.mark);el('rect',{x:p.x-8,y:p.y-20,width:16,height:20,rx:2,fill:'#fff',stroke:'#1d4a85','stroke-width':2},g);el('path',{d:`M${p.x-4} ${p.y-14}h8M${p.x-4} ${p.y-9}h8M${p.x-4} ${p.y-4}h5`,stroke:'#1d4a85','stroke-width':1.6},g);
       cnt.rec++;const dd=segInfo[s.n]=segInfo[s.n]||{rec:0,int:0,code:''};dd.rec++;updCounters();updDisp();
-      log(tx(L(`Segment ${s.n} : fiche « zone vide » avec GPS soumise.`,`Segment ${s.n}: "empty area" record with GPS submitted.`)),'good');return cb(instant?0:d*.8)}
+      log(tx(L(`Segment ${s.n} : fiche « zone vide » soumise.`,`Segment ${s.n}: "empty area" record submitted.`)),'good');return cb(instant?0:d*.8)}
     case 'psu':{psuState={code:s.code,m:s.m,bad:s.bad};updDisp();return cb(instant?0:d*.5)}
     case 'missed':{for(const n of s.ns){const sg=PSU.segs[n];if(!sg)continue;for(const st of sg.st)if(!st.o)el('circle',{cx:st.x,cy:st.y,r:13,fill:'none',stroke:'#d62828','stroke-width':3},G.mark)}
       return cb(instant?0:d)}
@@ -681,7 +681,7 @@ function renderLegend(){const lg=document.getElementById('legend');lg.innerHTML=
   const add=(sw,label)=>{const a=document.createElement('div');a.innerHTML=sw;lg.appendChild(a);const b=document.createElement('div');b.textContent=label;lg.appendChild(b)};
   const hs=(f,dash,ring)=>`<svg width="20" height="18" viewBox="-10 -10 20 18"><path d="${housePath(0,0,1)}" fill="${f}" stroke="#2b3640" stroke-width="1.4" ${dash?'stroke-dasharray="3 2"':''}/>${ring?'<circle r="8.5" cy="-1" fill="none" stroke="#d62828" stroke-width="2.4"/>':''}</svg>`;
   for(const k of ['C','Y','N','A','A2','R','V'])add(hs(COL[k],k==='V'),tx(UI.o[k]));
-  add('<svg width="20" height="18" viewBox="-10 -16 20 20"><path d="M0 2 l-6 -11 a7 7 0 1 1 12 0 z" fill="#1d4a85"/></svg>',tx(UI.o.E));
+  add('<svg width="20" height="18" viewBox="-10 -16 20 20"><rect x="-6" y="-14" width="12" height="15" rx="2" fill="#fff" stroke="#1d4a85" stroke-width="1.8"/><path d="M-3 -9h6M-3 -5h6M-3 -1h4" stroke="#1d4a85" stroke-width="1.4"/></svg>',tx(UI.o.E));
   add(hs('#fff',false,true),tx(UI.o.M));
   const sq=c=>`<svg width="20" height="16"><rect x="1" y="1" width="18" height="14" fill="${c}" stroke="#7d8b99"/></svg>`;
   for(const k of ['prog','done','coded','bad'])add(sq(SEGF[k]),tx(UI.segleg[k]))}
