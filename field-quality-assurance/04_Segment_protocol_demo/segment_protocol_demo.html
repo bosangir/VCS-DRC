@@ -404,34 +404,6 @@ scen({id:'swamp',title:L("Marais dans une partie du segment","Swamp in part of a
    b.add({t:'reveal',n:2});b.enter(3).sweep(3).declare(3,'A');b.psuCode('1',L("Déclaré conforme, mais faux","Declared compliant, but wrong"),true);
    b.say(L("Les 3 maisons au-delà du marais disparaissent des données : personne ne sait qu'elles existent.","The 3 houses beyond the swamp vanish from the data: nobody knows they exist."),'warn');return b.done()}});
 
-// 8 ------------------------------------------------------------------ two enumerators
-scen({id:'two',title:L("Deux enquêteurs dans un PSU","Two enumerators in one PSU"),codes:L('blocs','blocks'),
- situ:L("Le chef d'équipe envoie deux enquêteurs dans le même PSU.","The team chief sends two enumerators to the same PSU."),
- cfg:{seed:81,counts:{1:8,2:9,3:7,11:6},out:{1:['N','C','N','V','C','N','R','C'],2:['N','C','N','C','N','A','C','N','N'],3:['N','C','N','Y','N','N','C'],11:['C','N','C','N','N','C']}},
- rules:{correct:[L("Blocs écrits avant le départ : A = segment 1, B = segment 2.","Blocks written before leaving: A = Segment 1, B = Segment 2."),
-   L("Chacun garde ses segments, par numéro croissant ; aucun chevauchement.","Each keeps to their segments, in ascending order; no overlap."),
-   L("Cible atteinte : chacun finit son segment en cours.","Target reached: each finishes their current segment.")],
-  wrong:[L("Inspiré d'un PSU de la revue des cartes (Kongo Central, juillet 2026) : segments 1 et 2 travaillés à deux, puis saut au segment 17.","Modelled on a PSU from the map review (Kongo Central, July 2026): Segments 1 and 2 worked by both, then a jump to Segment 17."),
-   L("Des maisons restent sans fiche ; les codes ne collent pas.","Houses are left without records; the codes do not fit.")]},
- correct(p){const b=new Bld(p);b.arrive();b.say(L("Blocs fixés par le chef d'équipe : Enquêteur A = segment 1 (puis 3), Enquêteur B = segment 2 (puis 4).","Blocks set by the team chief: Enumerator A = Segment 1 (then 3), Enumerator B = Segment 2 (then 4)."));
-   b.add({t:'two'});
-   const s1=p.segs[1].st,s2=p.segs[2].st;b.add({t:'move',to:entry(p.segs[1]),nav:true,a:'A'});b.add({t:'seg',n:1,state:'prog'});
-   b.add({t:'move',to:entry(p.segs[2]),nav:true,a:'B'});b.add({t:'seg',n:2,state:'prog'});
-   for(let i=0;i<Math.max(s1.length,s2.length);i++){if(s1[i])b.visit(s1[i],null,'A');if(s2[i])b.visit(s2[i],null,'B')}
-   b.declare(1,'A');b.declare(2,'A');b.revisits([2],'B');
-   b.psuCode('1',L("Conduit selon le protocole","Conducted according to the protocol"));
-   b.say(L("Cible dépassée et segments 1 et 2 épuisés : PSU clôturé, segments 3 et 4 non requis.","Target passed and Segments 1 and 2 exhausted: PSU closed, Segments 3 and 4 not required."),'good');return b.done()},
- wrong(p){const b=new Bld(p);b.arrive();b.add({t:'two'});
-   b.warn(L("ERREUR : pas de blocs. Les deux enquêteurs entrent ensemble dans le segment 1.","ERROR: no blocks. Both enumerators enter Segment 1 together."));
-   const s1=p.segs[1].st,s2=p.segs[2].st;b.add({t:'move',to:entry(p.segs[1]),nav:true,a:'A'});b.add({t:'move',to:entry(p.segs[1]),nav:true,a:'B'});b.add({t:'seg',n:1,state:'bad'});
-   b.visit(s1[0],null,'A');b.visit(s1[2],null,'B');b.visit(s1[4],null,'A');b.visit(s1[5],null,'B');
-   b.add({t:'move',to:entry(p.segs[2]),nav:true,a:'A'});b.add({t:'seg',n:2,state:'bad'});b.visit(s2[1],null,'A');b.visit(s2[3],null,'A');b.visit(s2[6],null,'A');
-   b.add({t:'move',to:entry(p.segs[11]),nav:true,a:'B'});b.add({t:'seg',n:11,state:'bad'});b.warn(L("ERREUR : B saute au segment 11, le plus proche de la route.","ERROR: B jumps to Segment 11, the nearest to the road."));
-   for(const x of p.segs[11].st.slice(0,4))b.visit(x,null,'B');
-   b.code(1,'A',null,'bad');b.code(2,'A',null,'bad');b.code(11,'A',null,'bad');b.missed([1,2,11]);
-   b.psuCode('3',L("Pas selon le protocole","Not according to the protocol"),true);
-   b.say(L("Comme dans la revue des cartes : segments 1 et 2 non épuisés, saut à un numéro élevé, codes « A » faux.","As in the map review: Segments 1 and 2 not exhausted, jump to a high number, false A codes."),'warn');return b.done()}});
-
 // 9 ------------------------------------------------------------------ exhausted below quota, PSU 6
 scen({id:'below',title:L("Cible non atteinte après tous les segments","Target not reached after every segment"),codes:'A · C1 · PSU 6',
  situ:L("Un petit PSU de 4 segments, peu d'enfants : seulement 4 entretiens possibles.","A small PSU of 4 segments with few children: only 4 interviews are possible."),

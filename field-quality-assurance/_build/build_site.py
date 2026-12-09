@@ -90,7 +90,7 @@ process = f'''
 SCN = [('basic', 'Parcours de base', 'Basic canvassing', 'A · PSU 1'), ('quota1', 'Cible atteinte dans le segment 1', 'Target reached in Segment 1', 'A · PSU 1'),
        ('flood', 'Segment inondé', 'Flooded segment', 'D1 · PSU 2'), ('empty', 'Segment sans habitation', 'Uninhabited segment', 'C1 · PSU 1'),
        ('river', 'Segment derrière la rivière', 'Segment across the river', 'E3 · PSU 2'), ('danger', 'Insécurité pendant le travail', 'Insecurity during work', 'J + F1 · PSU 2'),
-       ('swamp', 'Marais dans une partie du segment', 'Swamp in part of a segment', 'J + D2 · PSU 2'), ('two', 'Deux enquêteurs dans un PSU', 'Two enumerators in one PSU', 'blocs / blocks'),
+       ('swamp', 'Marais dans une partie du segment', 'Swamp in part of a segment', 'J + D2 · PSU 2'),
        ('below', 'Cible non atteinte après tous les segments', 'Target not reached after every segment', 'PSU 6'), ('emptypsu', 'PSU entièrement vide', 'Entirely empty PSU', 'C1 · PSU 5'),
        ('g1', 'Décision sur image satellite', 'Decision from satellite imagery', 'G1 · PSU 2')]
 VIDS = os.path.join(SRC, '07_Videos')
@@ -116,8 +116,8 @@ gallery = ''.join(f"""<div class="vcard"><h3>{i + 1}. {T(fr, en)} <span class="c
 segments = f"""
 <section id="segments">
 <h2>{T('Le protocole des segments, en scénarios animés', 'The segment protocol, in animated scenarios')}</h2>
-<p>{T("Onze situations du formulaire de disposition, chacune jouée deux fois : la bonne pratique, puis l'erreur. Choisissez un scénario à gauche, puis <b>Lecture</b> ou <b>Étape suivante</b>. Tout tient sur un écran.",
-      'Eleven situations from the disposition form, each played twice: the right practice, then the mistake. Choose a scenario on the left, then <b>Play</b> or <b>Next step</b>. Everything fits on one screen.')}</p>
+<p>{T("Dix situations du formulaire de disposition, chacune jouée deux fois : la bonne pratique, puis l'erreur. Choisissez un scénario à gauche, puis <b>Lecture</b> ou <b>Étape suivante</b>. Tout tient sur un écran.",
+      'Ten situations from the disposition form, each played twice: the right practice, then the mistake. Choose a scenario on the left, then <b>Play</b> or <b>Next step</b>. Everything fits on one screen.')}</p>
 <p class="btns"><a class="btn" id="demo-open" href="assets/segment_protocol_demo.html?lang=fr" target="_blank" rel="noopener">{T('Ouvrir les scénarios en plein écran', 'Open the scenarios full screen')}</a>
 <a class="btn ghost" href="slides.html" target="_blank" rel="noopener">{T('Ouvrir le diaporama de formation', 'Open the training slide deck')}</a></p>
 <div class="frame tall"><iframe id="demo" title="Segment protocol scenarios" src="assets/segment_protocol_demo.html?lang=fr" loading="lazy"></iframe></div>

@@ -20,7 +20,7 @@ import websockets
 ROOT, OUT = sys.argv[1], sys.argv[2]
 LANG = sys.argv[3] if len(sys.argv) > 3 else 'fr'
 ONLY = sys.argv[4:]
-SCEN = ['basic', 'quota1', 'flood', 'empty', 'river', 'danger', 'swamp', 'two', 'below', 'emptypsu', 'g1']
+SCEN = ['basic', 'quota1', 'flood', 'empty', 'river', 'danger', 'swamp', 'below', 'emptypsu', 'g1']
 EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 PORT = 9333
 W, H = 1280, 720

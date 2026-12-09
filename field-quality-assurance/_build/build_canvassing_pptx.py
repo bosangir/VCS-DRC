@@ -183,7 +183,6 @@ SCN = [('basic', 'Basic canvassing', 'A, PSU 1', ['Segment 1 first', 'Target rea
        ('river', 'Segment across the river', 'E3, PSU 2', ['Never cross unsafely', 'Call: code E3', 'Try again with a canoe'], ['Interviews the wrong segment', 'Alert A2']),
        ('danger', 'Insecurity', 'J + F1', ['Safety first: leave', 'Call the team chief', 'Code J + F1'], ['Carries on in the fight', 'Incident not reported']),
        ('swamp', 'Swamp in part of a segment', 'J + D2', ['Do the accessible part', 'Code J + D2', 'Supervisor approves'], ['Codes A anyway', 'Houses vanish from the data']),
-       ('two', 'Two enumerators', 'blocks', ['Blocks written before leaving', 'A = Segment 1, B = Segment 2', 'Each finishes their segment'], ['No blocks, same segments', 'Jump to a far segment', 'As in the July 2026 review']),
        ('below', 'Target not reached', 'PSU 6', ['Every segment done', 'PSU code 6', 'Never outside the PSU'], ['Goes to the next village', 'Alert A1: rejected']),
        ('emptypsu', 'Entirely empty PSU', 'C1, PSU 5', ['Check on the ground', 'Coordination approves backup', 'Start backup at Segment 1'], ['Picks a village itself', 'Data cannot be used']),
        ('g1', 'Satellite image', 'G1, PSU 2', ['Decided before fieldwork', 'Team does not go'], ['Codes G to avoid a walk', 'A segment with 10 houses lost'])]
@@ -195,15 +194,14 @@ SCN_FR = [("1. Parcours de base", ["Segment 1 d'abord", 'Cible atteinte : finir 
           ('5. Segment derrière la rivière', ['Ne jamais traverser sans sécurité', 'Appeler : code E3', 'Réessayer avec une pirogue'], ['Enquête le mauvais segment', 'Alerte A2']),
           ('6. Insécurité pendant le travail', ["La sécurité d'abord : partir", "Appeler le chef d'équipe", 'Code J + F1'], ['Continue pendant la bagarre', 'Incident non signalé']),
           ('7. Marais dans une partie du segment', ['Faire la partie accessible', 'Code J + D2', 'Le superviseur approuve'], ['Code A quand même', 'Des maisons disparaissent des données']),
-          ('8. Deux enquêteurs dans un PSU', ['Blocs écrits avant de partir', 'A = segment 1, B = segment 2', 'Chacun finit son segment'], ['Pas de blocs, mêmes segments', 'Saut vers un segment lointain', 'Comme dans la revue de juillet 2026']),
           ('9. Cible non atteinte après tous les segments', ['Tous les segments faits', 'Code PSU 6', 'Jamais hors du PSU'], ['Va au village suivant', 'Alerte A1 : rejeté']),
           ('10. PSU entièrement vide', ['Vérifier sur le terrain', 'La coordination approuve la réserve', 'Réserve : commencer au segment 1'], ['Choisit un village lui-même', 'Données inutilisables']),
           ('11. Décision sur image satellite', ['Décidé avant le terrain', "L'équipe n'y va pas"], ['Code G pour éviter la marche', 'Un segment de 10 maisons perdu'])]
 if LANG == 'fr':
     SCN = [(sc[0], f[0].split('. ', 1)[1], sc[2].replace('blocks', 'blocs'), f[1], f[2]) for sc, f in zip(SCN, SCN_FR)]
 
-for n in range(2, 48):
-    if 21 <= n <= 42:
+for n in range(2, 46):
+    if 21 <= n <= 40:
         i, v = (n - 21) // 2, ('correct', 'wrong')[(n - 21) % 2]
         sid, t, c, ok, bad = SCN[i]
         lst = ok if v == 'correct' else bad

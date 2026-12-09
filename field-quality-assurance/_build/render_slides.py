@@ -12,7 +12,7 @@ EDGE = r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
 SRC = pathlib.Path(ROOT, '06_Slides', 'canvassing_slides.html').resolve().as_uri()
 OUT = os.path.abspath(os.path.join(ROOT, '06_Slides', 'png'))
 os.makedirs(OUT, exist_ok=True)
-SC_FIRST, SC_LAST, TOTAL = 21, 42, 47
+SC_FIRST, SC_LAST, TOTAL = 21, 40, 45
 nums = [n for n in range(1, TOTAL + 1) if not SC_FIRST <= n <= SC_LAST]
 if len(sys.argv) > 4:
     nums = [n for n in nums if int(sys.argv[3]) <= n <= int(sys.argv[4])]

@@ -271,7 +271,7 @@ std(T('Cible atteinte ? On finit le segment','Target reached? Finish the segment
 
 std(T('Qui décide quoi','Who decides what'),`<div class="tiles t5 short">
  ${tile('person',T('Enquêteur','Enumerator'),T('ne saute jamais','never skips'))}
- ${tile('chief',T('Chef d\'équipe','Team chief'),T('blocs et codes','blocks and codes'))}
+ ${tile('chief',T('Chef d\'équipe','Team chief'),T('code de chaque segment','code for each segment'))}
  ${tile('sup',T('Superviseur','Supervisor'),T('autorise un saut','approves a skip'),'ok')}
  ${tile('eye',T('DQM','DQM'),T('informé le jour même','told the same day'))}
  ${tile('backup',T('Coordination','Coordination'),T('remplace un PSU','replaces a PSU'),'amb')}</div>`);
@@ -309,12 +309,11 @@ const SCN=[
  ['river','canoe',T('Segment derrière la rivière','Segment across the river'),'E3 · PSU 2'],
  ['danger','alert',T('Insécurité','Insecurity'),'J + F1'],
  ['swamp','half',T('Marais dans une partie','Swamp in part of it'),'J + D2'],
- ['two','people',T('Deux enquêteurs','Two enumerators'),T('blocs','blocks')],
  ['below','low',T('Cible non atteinte','Target not reached'),'PSU 6'],
  ['emptypsu','backup',T('PSU entièrement vide','Entirely empty PSU'),'PSU 5'],
  ['g1','sat',T('Image satellite','Satellite image'),'G1']];
 slide('divider',`<div class="in"><h1>${T('Les scénarios du terrain','Field scenarios')}</h1><h2>${T('Chaque situation jouée deux fois : bonne pratique, puis erreur','Each situation played twice: right practice, then mistake')}</h2></div>`,T('Scénarios','Scenarios'));
-std(T('Onze situations','Eleven situations'),`<div class="tiles t6 short" style="gap:12px;grid-template-columns:repeat(6,1fr)">${SCN.map((s,i)=>`<div class="tile" style="padding:14px 8px"><div class="ic" style="width:70px;height:70px;margin-bottom:8px">${ic(s[1],48)}</div><b style="font-size:17px">${i+1}. ${s[2]}</b><span style="font-size:14px">${s[3]}</span></div>`).join('')}</div>`);
+std(T('Dix situations','Ten situations'),`<div class="tiles t6 short" style="gap:12px;grid-template-columns:repeat(6,1fr)">${SCN.map((s,i)=>`<div class="tile" style="padding:14px 8px"><div class="ic" style="width:70px;height:70px;margin-bottom:8px">${ic(s[1],48)}</div><b style="font-size:17px">${i+1}. ${s[2]}</b><span style="font-size:14px">${s[3]}</span></div>`).join('')}</div>`);
 SCN.forEach((s,i)=>{for(const v of ['correct','wrong']){
   slide('sc',`<div class="head"><h1>${i+1}. ${s[2]}</h1><span class="tag ${v==='correct'?'ok':'bad'}">${v==='correct'?T('BONNE PRATIQUE','RIGHT PRACTICE'):T('CE QU\'IL NE FAUT PAS FAIRE','WHAT NOT TO DO')}</span><span class="chip c">${s[3]}</span></div>
   <div class="frame" data-src="${DEMO}?embed=1&s=${s[0]}&v=${v}"></div>`,`${i+1}. ${s[2]} · ${v==='correct'?T('correct','correct'):T('erreur','wrong')}`)}});
@@ -332,7 +331,7 @@ const TL=(()=>{const x=t=>40+(t-17*60)/(75)*560;const E1=[[1028,'#2e8b57'],[1033
   for(const t of [1020,1035,1050,1065,1080,1095])o+=`<text x="${x(t)}" y="135" text-anchor="middle" font-size="12" fill="#5b6876">${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}</text>`;return o})();
 std(T('Ce que le protocole n\'est pas','What the protocol is not'),`<div style="display:grid;grid-template-columns:270px 1fr;gap:34px"><svg viewBox="0 0 206 370" width="265">${BK}</svg>
  <div><svg viewBox="0 0 640 145" width="720">${TL}</svg>
- <div class="rows" style="margin-top:18px;gap:16px">${row('people',T('Deux enquêteurs, mêmes segments, même heure','Two enumerators, same segments, same time'))}${row('half',T('Segments 1 et 2 à peine commencés','Segments 1 and 2 barely started'))}${row('order',T('Saut au 17 : segments 3 à 16 ignorés','Jump to 17: Segments 3 to 16 ignored'))}</div></div></div>`,
+ <div class="rows" style="margin-top:18px;gap:16px">${row('half',T('Segments 1 et 2 à peine commencés','Segments 1 and 2 barely started'))}${row('order',T('Saut au 17 : segments 3 à 16 ignorés','Jump to 17: Segments 3 to 16 ignored'))}</div></div></div>`,
  T('Redessiné d\'après la revue des cartes de BGC (Kongo Central, juillet 2026) ; noms masqués, heures approximatives.','Redrawn from BGC\'s map review (Kongo Central, July 2026); names removed, times approximate.'));
 
 // ===================================================================== closing
