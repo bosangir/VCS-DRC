@@ -16,7 +16,7 @@ EN = {
  "five_h": "Six messages for everyone",
  "five": [
   ("Segment 1 first, then ascending numbers.", "BGC numbered the segments at random. Nobody chooses where to start, and the next segment is the next number, not the nearest one."),
-  ("Every structure, one record.", "Including no eligible child, nobody home, refusal, vacant and non-residential. An empty or abandoned area also gets a record with GPS."),
+  ("Every structure, one record.", "Including no eligible child, nobody home, refusal, vacant and non-residential. An empty or abandoned area also gets a record, without GPS; a photo only if it is safe (optional)."),
   ("Finish the segment, even when the quota is reached.", "The target (6 interviews of children aged 12–23 months, team decision of 20 November 2026) is checked only once the segment in progress is exhausted."),
   ("Records are made at the structure.", "Recall before card, every visible date entered, card photo, GPS of 15 m or better at the door, submitted before walking on."),
   ("What is written must match the map.", "Disposition codes, segment numbers and PSU numbers are checked against the GPS points. A code that does not match the map is an error, not a detail."),
@@ -55,7 +55,7 @@ EN = {
     "The team chief records each segment-completion declaration (records, eligible households, interviews, absent households still to revisit) on the tally sheet.",
     "A segment is not complete while return visits are outstanding.",
     "Give a disposition code to every segment from 1 to the highest reached. Before writing \"A\" or \"B\", look at the GPS points on the map: if part of the segment has no points and was not empty, the code is wrong.",
-    "If an area turns out to be empty, abandoned or a market, make sure a record with GPS was submitted there, so the map shows it was checked.",
+    "If an area turns out to be empty, abandoned or a market, make sure an \"empty area\" record was submitted for it (no GPS; a photo only if safe, optional), so the review shows it was checked.",
    ]),
    ("End of day review", [
     "Team chief (first review): every form is complete, the card photo is present and readable, GPS captured, segment and PSU correctly declared.",
@@ -164,7 +164,7 @@ EN = {
  "bgc_h": "What changes after the BGC meetings of 13 and 16 November",
  "bgc_cols": ["Finding", "What we do now", "Who"],
  "bgc": [
-  ("Segments skipped and one side of a road uncovered, while the form said the segments were covered (13 Nov).", "The disposition code is checked against the GPS map before a PSU is closed. A record is submitted for empty or abandoned areas too.", "Team chief, supervisor, DQM"),
+  ("Segments skipped and one side of a road uncovered, while the form said the segments were covered (13 Nov).", "The disposition code is checked against the GPS map before a PSU is closed. A record is submitted for empty or abandoned areas too, without GPS.", "Team chief, supervisor, DQM"),
   ("Whole PSUs canvassed without following the segment order in small PSUs (Kongo Central).", "Not allowed in Sankuru. Segments are always worked in ascending order, even in small PSUs. If the quota is not reached after every segment is exhausted, the PSU is recorded as exhausted below quota; teams never work outside the PSU to make up numbers.", "Supervisor, coordinator, DQM"),
   ("Forms left open all day: end time minus start time does not show interview length (16 Nov).", "Keeping a form open to return is allowed. CAPI version 006 records active time (time the form is on screen) from consent to the visit result, for the household and for each woman. Interviews under 15 minutes, or under 25 minutes with a child aged 12–23 months, are flagged for review.", "Data management"),
   ("Card dates: the same date for two doses of a series, reversed order, or different dates for doses due at the same age (16 Nov).", "CAPI version 006 lists them on one screen at the end of the card. The enumerator rechecks the card, corrects or confirms, and writes a comment for same or reversed dates and dates before birth. A future date cannot be saved. Rates are reported by enumerator.", "Enumerator, data management"),
@@ -207,7 +207,7 @@ FR = {
  "five_h": "Six messages pour tous",
  "five": [
   ("Le segment 1 d'abord, puis les numéros croissants.", "BGC a numéroté les segments au hasard. Personne ne choisit où commencer, et le segment suivant est le numéro suivant, pas le plus proche."),
-  ("Chaque structure, une fiche.", "Y compris pas d'enfant éligible, personne à la maison, refus, inoccupé et non résidentiel. Une zone vide ou abandonnée reçoit aussi une fiche avec GPS."),
+  ("Chaque structure, une fiche.", "Y compris pas d'enfant éligible, personne à la maison, refus, inoccupé et non résidentiel. Une zone vide ou abandonnée reçoit aussi une fiche, sans GPS ; une photo seulement si c'est sûr (facultative)."),
   ("Finir le segment, même quand le quota est atteint.", "La cible (6 entretiens d'enfants de 12–23 mois, décision de l'équipe du 20 novembre 2026) ne se vérifie qu'une fois le segment en cours épuisé."),
   ("La fiche se fait devant la structure.", "Rappel avant la carte, toutes les dates visibles saisies, photo de la carte, GPS de 15 m ou mieux devant la porte, soumission avant de partir."),
   ("Ce qui est écrit doit correspondre à la carte.", "Codes de disposition, numéros de segment et de PSU sont comparés aux points GPS. Un code qui ne correspond pas à la carte est une erreur, pas un détail."),
@@ -246,7 +246,7 @@ FR = {
     "Le chef d'équipe note chaque déclaration de segment complet (fiches, ménages éligibles, entretiens, absents encore à revoir) sur la feuille de pointage.",
     "Un segment n'est pas complet tant que des seconds passages restent à faire.",
     "Donner un code de disposition à chaque segment, du 1 au plus haut atteint. Avant d'écrire « A » ou « B », regarder les points GPS sur la carte : si une partie du segment n'a aucun point et n'était pas vide, le code est faux.",
-    "Si une zone est vide, abandonnée ou un marché, vérifier qu'une fiche avec GPS y a été soumise, pour que la carte montre qu'elle a été vérifiée.",
+    "Si une zone est vide, abandonnée ou un marché, vérifier qu'une fiche « zone vide » a été soumise (sans GPS ; photo seulement si c'est sûr, facultative), pour que la revue montre qu'elle a été vérifiée.",
    ]),
    ("Revue de fin de journée", [
     "Chef d'équipe (1re revue) : chaque fiche est complète, la photo de la carte est présente et lisible, le GPS est pris, le segment et le PSU sont bien déclarés.",
@@ -355,7 +355,7 @@ FR = {
  "bgc_h": "Ce qui change après les réunions avec BGC des 13 et 16 novembre",
  "bgc_cols": ["Constat", "Ce que nous faisons maintenant", "Qui"],
  "bgc": [
-  ("Segments sautés et un côté de route non couvert, alors que le formulaire disait les segments couverts (13 nov.).", "Le code de disposition est vérifié sur la carte GPS avant de clôturer un PSU. Une fiche est aussi soumise pour les zones vides ou abandonnées.", "Chef d'équipe, superviseur, responsable qualité"),
+  ("Segments sautés et un côté de route non couvert, alors que le formulaire disait les segments couverts (13 nov.).", "Le code de disposition est vérifié sur la carte GPS avant de clôturer un PSU. Une fiche est aussi soumise pour les zones vides ou abandonnées, sans GPS.", "Chef d'équipe, superviseur, responsable qualité"),
   ("PSU entiers couverts sans suivre l'ordre des segments dans les petits PSU (Kongo Central).", "Interdit au Sankuru. Les segments sont toujours travaillés par numéro croissant, même dans les petits PSU. Si le quota n'est pas atteint après avoir épuisé tous les segments, le PSU est noté « épuisé sous le quota » ; on ne travaille jamais hors du PSU pour compléter.", "Superviseur, coordinateur, responsable qualité"),
   ("Formulaires ouverts toute la journée : l'heure de fin moins l'heure de début ne montre pas la durée de l'entretien (16 nov.).", "Garder un formulaire ouvert pour revenir est autorisé. La CAPI version 006 enregistre la durée active (temps où le formulaire est à l'écran) du consentement au résultat de la visite, pour le ménage et pour chaque femme. Les entretiens de moins de 15 minutes, ou de moins de 25 minutes avec un enfant de 12–23 mois, sont signalés pour revue.", "Gestion des données"),
   ("Dates de carte : même date pour deux doses d'une série, ordre inversé, ou dates différentes pour des doses du même âge (16 nov.).", "La CAPI version 006 les liste sur un seul écran en fin de carte. L'enquêteur revérifie la carte, corrige ou confirme, et écrit un commentaire pour les dates identiques ou inversées et les dates avant la naissance. Une date future ne peut pas être enregistrée. Les taux sont suivis par enquêteur.", "Enquêteur, gestion des données"),
