@@ -5,6 +5,7 @@ The output folder can be published as it is (GitHub Pages: the docs/ folder of t
 import html
 import os
 import shutil
+from PIL import Image
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,6 +27,10 @@ for lang in ('fr', 'en'):
         COPY[f'04_Segment_protocol_demo/fig_{m}_{lang}.png'] = f'fig_{m}_{lang}.png'
 for s, d in COPY.items():
     shutil.copyfile(os.path.join(SRC, s), os.path.join(A, d))
+_lg = Image.open(os.path.join(SRC, '..', 'Sankuru + CMS', 'Survey tools', 'logopart.png')).convert('RGBA')
+_bg = Image.new('RGBA', _lg.size, (255, 255, 255, 255)); _bg.alpha_composite(_lg); _lg = _bg.convert('RGB')
+from PIL import ImageChops
+_bb = ImageChops.difference(_lg, Image.new('RGB', _lg.size, 'white')).getbbox(); _lg.crop((_bb[0]-8, _bb[1]-8, _bb[2]+8, _bb[3]+8)).save(os.path.join(A, 'logo_partners.png'))
 open(os.path.join(OUT, '.nojekyll'), 'w').close()
 
 e = html.escape
@@ -48,11 +53,11 @@ def table(cols, rows, cls=''):
 
 
 # ------------------------------------------------------------------ sections
-NAV = [('start', 'Commencer ici', 'Start here'), ('process', 'Le processus', 'The process'),
-       ('segments', 'Scénarios animés', 'Animated scenarios'), ('slides', 'Diaporama', 'Slide deck'), ('videos', 'Vidéos', 'Videos'),
+NAV = [('start', 'L\'essentiel', 'Key messages'), ('process', 'Le processus', 'The process'),
+       ('segments', 'Scénarios', 'Scenarios'), ('slides', 'Diaporama', 'Slides'), ('videos', 'Vidéos', 'Videos'),
        ('card', 'Dates de carte', 'Card dates'),
        ('duration', 'Durée active', 'Active duration'), ('roles', 'Par rôle', 'By role'),
-       ('codes', 'Codes et alertes', 'Codes and alerts'), ('selfcheck', 'Auto-contrôle', 'Self-check'),
+       ('codes', 'Codes', 'Codes'), ('selfcheck', 'Auto-contrôle', 'Self-check'),
        ('files', 'Téléchargements', 'Downloads')]
 nav = ''.join(f'<a href="#{i}">{T(fr, en)}</a>' for i, fr, en in NAV)
 
@@ -141,8 +146,8 @@ segments = f"""
 card = f'''
 <section id="card">
 <h2>{T('Contrôle des dates de la carte, comme dans la CAPI', 'Card date checks, as in the CAPI')}</h2>
-<p>{T("La CAPI (version 006) compare les dates saisies et affiche un seul écran en fin de carte. Essayez un exemple ou changez une date : l'écran à droite montre ce que l'enquêteur verra.",
-      'The CAPI (version 006) compares the dates entered and shows one screen at the end of the card. Try an example or change a date: the screen on the right shows what the enumerator will see.')}</p>
+<p>{T("La CAPI compare les dates saisies et affiche un seul écran en fin de carte. Essayez un exemple ou changez une date : l'écran à droite montre ce que l'enquêteur verra.",
+      'The CAPI compares the dates entered and shows one screen at the end of the card. Try an example or change a date: the screen on the right shows what the enumerator will see.')}</p>
 <div class="presets" id="presets"></div>
 <div class="cardgrid">
 <div class="cardbox">
@@ -165,8 +170,8 @@ card = f'''
 duration = f'''
 <section id="duration">
 <h2>{T("Durée active de l'entretien", 'Active interview duration')}</h2>
-<p>{T("L'heure de fin moins l'heure de début ne mesure pas l'entretien : un formulaire peut rester ouvert toute la journée pour revenir au ménage. La CAPI version 006 compte seulement le temps où le formulaire est ouvert à l'écran, et fige ce compteur au consentement, au début et à la fin de chaque femme, et au résultat de la visite.",
-      'End time minus start time does not measure the interview: a form may stay open all day to return to the household. CAPI version 006 counts only the time the form is open on screen, and freezes that counter at consent, at the start and end of each woman, and at the visit result.')}</p>
+<p>{T("L'heure de fin moins l'heure de début ne mesure pas l'entretien : un formulaire peut rester ouvert toute la journée pour revenir au ménage. La CAPI compte seulement le temps où le formulaire est ouvert à l'écran, et fige ce compteur au consentement, au début et à la fin de chaque femme, et au résultat de la visite.",
+      'End time minus start time does not measure the interview: a form may stay open all day to return to the household. The CAPI counts only the time the form is open on screen, and freezes that counter at consent, at the start and end of each woman, and at the visit result.')}</p>
 <div class="presets" id="dpresets"></div>
 <div id="timeline"></div>
 <div id="dvars"></div>
@@ -205,6 +210,8 @@ codes = f'''
 <h2>{T('Codes de disposition des segments', 'Segment disposition codes')}</h2>
 {both('codes', lambda d: table(['Code', 'Signification' if d is FR['codes'] else 'Meaning', 'À utiliser quand' if d is FR['codes'] else 'Use it when'], d, 'codes'))}
 {both('codes_note', lambda x: f'<p class="note">{e(x)}</p>')}
+<h2>{T('Codes du PSU', 'PSU codes')}</h2>
+<div data-l="fr">{table(FR['psu_cols'], FR['psu_codes'], 'codes')}</div><div data-l="en">{table(EN['psu_cols'], EN['psu_codes'], 'codes')}</div>
 <h2>{T('Alertes automatiques et qui agit', 'Automatic alerts and who acts')}</h2>
 <div data-l="fr">{table(FR['alerts_cols'], FR['alerts'])}</div><div data-l="en">{table(EN['alerts_cols'], EN['alerts'])}</div>
 <h2>{T('Ce qui change après les réunions BGC des 13 et 16 novembre', 'What changes after the BGC meetings of 13 and 16 November')}</h2>
@@ -233,6 +240,7 @@ files = f'''
 <li><a href="assets/Process_infographic_FR.pdf" download>{T('Affiche du processus (PDF, français)', 'Process poster (PDF, French)')}</a> · <a href="assets/Process_infographic_FR.png" download>PNG</a></li>
 <li><a href="assets/Process_infographic_EN.pdf" download>{T('Affiche du processus (PDF, anglais)', 'Process poster (PDF, English)')}</a> · <a href="assets/Process_infographic_EN.png" download>PNG</a></li>
 <li><a href="assets/Day 2 - Canvassing the PSU - Sankuru - Bernard.pptx" download>{T('Diaporama « Parcourir le PSU » (PowerPoint, anglais, avec vidéos)', 'Slide deck "Canvassing the PSU" (PowerPoint, English, with videos)')}</a></li>
+<li><a href="assets/Day 2 - Canvassing the PSU - Sankuru - Bernard - FR.pptx" download>{T('Diaporama « Parcourir le PSU » (PowerPoint, français, avec vidéos)', 'Slide deck "Canvassing the PSU" (PowerPoint, French, with videos)')}</a></li>
 <li><a href="slides.html" target="_blank" rel="noopener">{T('Diaporama web (français et anglais)', 'Web slide deck (French and English)')}</a></li>
 <li><a href="assets/segment_protocol_demo.html" download>{T('Scénarios animés (fonctionne hors ligne)', 'Animated scenarios (works offline)')}</a></li>
 </ul>
@@ -296,7 +304,63 @@ ul.check{list-style:none;padding:0;columns:2;column-gap:24px}ul.check li{break-i
 ul.files li{margin:6px 0}code{font-family:Consolas,monospace;font-size:.88em}
 footer{background:var(--soft);padding:18px 16px;font-size:.85rem;color:var(--muted)}footer .in{max-width:1080px;margin:0 auto}
 @media (max-width:760px){.two,.cardgrid{grid-template-columns:1fr}.phone{position:static}.frame.tall iframe{height:70vh}.vgrid{grid-template-columns:1fr}.vpair{grid-template-columns:1fr}ul.check{columns:1}header h1{font-size:1.35rem}}
-@media print{nav,header .lang,.frame,.btns,#segments,#slides,#videos,#card,#duration,#process{display:none}section{page-break-inside:avoid}}
+/* ===== design layer ===== */
+:root{--acc:#1f4e79;--acc2:#163a5c;--gold:#f2c94c;--soft:#f4f6f9}
+html{scroll-padding-top:72px}
+body{font:16.5px/1.6 Arial,Helvetica,sans-serif;background:#fff}
+.brand{background:#fff;border-bottom:1px solid var(--line)}
+.brand .in{max-width:1160px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand .logos{height:72px;width:auto}
+.lang{float:none;display:flex;gap:6px}
+.lang button{background:#fff;color:var(--acc);border:2px solid var(--acc);border-radius:6px;padding:6px 14px;font-weight:700;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:#fff}
+.hero{background:linear-gradient(135deg,#163a5c 0%,#1f4e79 60%,#28618f 100%);color:#fff;padding:48px 20px 44px;border-bottom:6px solid var(--gold)}
+.hero .in{max-width:1160px;margin:0 auto}
+.hero .kicker{margin:0 0 6px;text-transform:uppercase;letter-spacing:.12em;font-size:.82rem;color:var(--gold);font-weight:700;opacity:1}
+.hero h1{font-size:2.5rem;line-height:1.15;margin:0 0 12px}
+.hero .lead{font-size:1.15rem;max-width:780px;margin:0 0 22px;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.facts>span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:.95rem}
+.facts b{color:var(--gold);font-size:1.1rem;margin-right:4px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.btn{border-radius:6px;padding:10px 18px;font-weight:700}
+.btn.hl{background:var(--gold);border-color:var(--gold);color:#1d2733}
+.btn.lt{background:transparent;border:2px solid rgba(255,255,255,.75);color:#fff}
+.btn.lt:hover{background:rgba(255,255,255,.12)}
+nav{position:sticky;top:0;z-index:20;background:var(--acc2);border-bottom:0;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;overflow:visible;padding:6px 8px}
+nav a{color:#fff;font-weight:700;font-size:.9rem;padding:8px 10px;border-radius:6px;border-bottom:0;opacity:.92}
+nav a:hover{background:rgba(255,255,255,.14);opacity:1}
+nav a.on{background:var(--gold);color:#1d2733;opacity:1}
+main{max-width:none;padding:0}
+section{padding:54px max(20px,calc((100% - 1160px)/2)) 46px;border-bottom:0}
+main>section:nth-of-type(even){background:var(--soft)}
+h2{font-size:1.75rem;margin:0 0 16px;color:var(--acc);display:flex;align-items:center;gap:12px;line-height:1.2}
+h2:before{content:"";flex:0 0 8px;height:30px;border-radius:4px;background:var(--gold)}
+section>h2~h2{margin-top:34px}
+p{max-width:860px}
+ol.six li{background:#fff;border:0;border-radius:12px;box-shadow:0 1px 3px rgba(16,40,70,.12),0 6px 18px rgba(16,40,70,.06);padding:16px 18px 16px 60px}
+ol.six li:before{left:16px;top:15px;width:30px;height:30px;line-height:30px;background:var(--gold);color:#1d2733}
+.note{border-left:5px solid var(--gold);background:#fff;border-radius:6px}
+main>section:nth-of-type(odd) .note{background:var(--soft)}
+.frame,.poster img,.vcard,.phase,.cardbox,ol.six li,.two figure{border-radius:12px}
+.frame{box-shadow:0 6px 24px rgba(16,40,70,.12);border:0}
+.vcard{background:#fff;border:0;box-shadow:0 1px 3px rgba(16,40,70,.12)}
+.phase{background:#fff;border:0;box-shadow:0 1px 3px rgba(16,40,70,.12)}
+table{background:#fff;border-radius:8px;overflow:hidden}
+th{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tab{border-radius:6px;font-weight:700}
+ul.files{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}
+ul.files li{background:#fff;border-radius:10px;padding:12px 16px;box-shadow:0 1px 3px rgba(16,40,70,.12);margin:0}
+ul.files a{font-weight:700;color:var(--acc)}
+footer{background:var(--acc2);color:#dbe6f2;padding:30px 20px}
+footer .in{max-width:1160px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+footer p{margin:0;max-width:640px}
+.flogo{background:#fff;border-radius:10px;padding:8px 12px}.flogo img{height:56px;width:auto}
+@media (max-width:760px){.brand .logos{height:52px}.hero{padding:32px 16px}.hero h1{font-size:1.8rem}
+  nav .in{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}nav .in::-webkit-scrollbar{display:none}nav a{white-space:nowrap}
+  section{padding:38px 16px 30px}h2{font-size:1.4rem}}
+@media print{nav,header .lang,.brand .lang,.cta,.frame,.btns,#segments,#slides,#videos,#card,#duration,#process{display:none}section{page-break-inside:avoid}}
 '''
 
 JS = r'''
@@ -310,7 +374,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l;$$('.lang button').fo
 $$('.tabs').forEach(tb=>{const bs=[...tb.querySelectorAll('.tab')];const panes=[...tb.parentElement.querySelectorAll('.pane')];
  const pick=i=>{bs.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));panes.forEach((p,j)=>p.classList.toggle('on',i===j));};
  bs.forEach((b,i)=>b.onclick=()=>pick(i));pick(2);});
-// ---------------- card date demo (same rules as CAPI 006)
+// ---------------- card date demo (same rules as the CAPI)
 const DOSES=[[1,'BCG','birth'],[2,'VPO0','birth'],[3,'VPO1','6w'],[4,'Penta1','6w'],[5,'PCV1','6w'],[6,'Rota1','6w'],[7,'VPO2','10w'],[8,'Penta2','10w'],[9,'PCV2','10w'],[10,'Rota2','10w'],
  [11,'VPO3','14w'],[12,'VPI','14w'],[13,'Penta3','14w'],[14,'PCV3','14w'],[15,'Rota3','14w'],[16,'VAR','9m'],[17,'VAA','9m']];
 const AGE={birth:['Naissance','Birth'],'6w':['6 semaines','6 weeks'],'10w':['10 semaines','10 weeks'],'14w':['14 semaines','14 weeks'],'9m':['9 mois','9 months']};
@@ -379,6 +443,10 @@ function renderDur(){const el=$('#timeline');if(!el)return;const s=DUR[dcur],W=1
  $('#dvars').innerHTML=card(t('Fin moins début (ancien)','End minus start (old)'),`${Math.floor(wall/60)} h ${wall%60} min`,'duration','bad')+card(t('Temps à l\'écran','Time on screen'),active+' min','dur_active_min')+
   card(t('Durée de l\'entretien','Interview duration'),im+' min','dur_interview_min')+card(t('Femme 1','Woman 1'),cgm+' min','dur_cg_min_1')+
   card(t('Signal entretien court','Short-interview flag'),flag?t('Oui','Yes'):t('Non','No'),'flag_short_interview',flag?'bad':'ok');}
+// ---------------- navigation: highlight the section in view
+(()=>{const links=$$('nav a');const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+ const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.remove('on'));const a=map.get(en.target.id);if(a){a.classList.add('on');const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.offsetWidth/2}}})},{rootMargin:'-45% 0px -50% 0px'});
+ $$('main>section').forEach(sec=>io.observe(sec));})();
 // ---------------- init
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 $('#dob')&&($('#dob').oninput=renderCard);
@@ -393,16 +461,23 @@ page = f'''<!doctype html>
 <meta name="description" content="Supports de formation : collecte de données et assurance qualité, enquête de couverture vaccinale Sankuru (UNIKIN), novembre 2026.">
 <style>{CSS}</style></head>
 <body>
-<header><div class="in">
-<div class="lang"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+<div class="brand"><div class="in">
+<img class="logos" src="assets/logo_partners.png" alt="UNIKIN, GiveWell, Biostat Global Consulting" >
+<div class="lang" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true">FR</button><button data-lang="en" aria-pressed="false">EN</button></div>
+</div></div>
+<header class="hero"><div class="in">
+<p class="kicker">{T('Enquête de couverture vaccinale du Sankuru · 2026', 'Sankuru vaccination coverage survey · 2026')}</p>
 <h1>{T('Données de qualité, PSU parcouru en entier', 'Quality data, every PSU fully covered')}</h1>
-<p>{T("Formation à la collecte de données et à l'assurance qualité pour les coordinateurs, superviseurs, chefs d'équipe, enquêteurs, gestionnaires de données et l'équipe qualité. Enquête de couverture vaccinale du Sankuru, UNIKIN, novembre 2026.",
-      'Training in data collection and quality assurance for coordinators, supervisors, team chiefs, enumerators, data managers and the quality team. Sankuru vaccination coverage survey, UNIKIN, November 2026.')}</p>
+<p class="lead">{T("Formation à la collecte de données et à l'assurance qualité pour les coordinateurs, superviseurs, chefs d'équipe, enquêteurs, gestionnaires de données et l'équipe qualité.",
+      'Training in data collection and quality assurance for coordinators, supervisors, team chiefs, enumerators, data managers and the quality team.')}</p>
+<div class="facts"><span><b>6</b> {T('entretiens par PSU', 'interviews per PSU')}</span><span><b>1</b> {T('segment de départ, puis l\'ordre', 'starting segment, then in order')}</span><span><b>1 + 2</b> {T('visite et revisites', 'visit and revisits')}</span><span><b>1</b> {T('fiche par structure', 'record per structure')}</span></div>
+<p class="cta"><a class="btn hl" href="#segments">{T('Voir les scénarios', 'See the scenarios')}</a><a class="btn lt" href="slides.html" target="_blank" rel="noopener">{T('Ouvrir le diaporama', 'Open the slide deck')}</a><a class="btn lt" href="#videos">{T('Les vidéos', 'The videos')}</a><a class="btn lt" href="#files">{T('Téléchargements', 'Downloads')}</a></p>
 </div></header>
 <nav aria-label="Sections"><div class="in">{nav}</div></nav>
 <main>{start}{process}{segments}{card}{duration}{rolesec}{codes}{selfcheck}{files}</main>
-<footer><div class="in">{T("Préparé par UNIKIN pour l'enquête de couverture vaccinale du Sankuru. À lire avec le Protocole d'étude V1.0, la SOP-01 V1.0 et le Plan DQA V1.0.",
-                            'Prepared by UNIKIN for the Sankuru vaccination coverage survey. Read with Study Protocol V1.0, SOP-01 V1.0 and DQA Plan V1.0.')}</div></footer>
+<footer><div class="in"><div class="flogo"><img src="assets/logo_partners.png" alt="UNIKIN, GiveWell, Biostat Global Consulting" ></div>
+<p>{T("Préparé par UNIKIN pour l'enquête de couverture vaccinale du Sankuru, avec GiveWell et Biostat Global Consulting. À lire avec le Protocole d'étude V1.0, la SOP-01 V1.0 et le Plan DQA V1.0.",
+       'Prepared by UNIKIN for the Sankuru vaccination coverage survey, with GiveWell and Biostat Global Consulting. Read with Study Protocol V1.0, SOP-01 V1.0 and DQA Plan V1.0.')}</p></div></footer>
 <script>{JS}</script>
 </body></html>'''
 import re  # noqa: E402

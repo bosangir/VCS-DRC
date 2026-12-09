@@ -91,6 +91,8 @@ def guide(L, lang, root, logo):
     doc.add_heading(L["codes_h"], 2)
     table(doc, L["codes_cols"], L["codes"], [1.4, 7.6, 8])
     p = doc.add_paragraph(); r = p.add_run(L["codes_note"]); r.bold = True
+    doc.add_heading(L["psu_h"], 2)
+    table(doc, L["psu_cols"], L["psu_codes"], [1.4, 11, 4.6])
     doc.add_heading(L["alerts_h"], 1)
     table(doc, L["alerts_cols"], L["alerts"], [4, 6, 7])
     doc.add_heading(L["bgc_h"], 1)
