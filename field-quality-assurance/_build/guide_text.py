@@ -44,7 +44,6 @@ EN = {
   ("Field supervisors and team chiefs", [
    ("Before leaving for the PSU (team chief, evening before)", [
     "Check the pre-deployment list with each enumerator: PSU and segment polygons on the CAPI map, Segment 1 on the assignment sheet, printed map as backup, phone and power bank charged, consent forms in French and Otetela.",
-    "When two enumerators share a PSU, give each a separate block of segments, each worked in ascending order, and write it down before deployment.",
    ]),
    ("In the field", [
     "Only the field supervisor can authorise a skipped segment or a departure from the order, and only after informing the Data Quality Manager. Enumerators never decide this.",
@@ -236,7 +235,6 @@ FR = {
   ("Superviseurs et chefs d'équipe", [
    ("Avant de partir au PSU (chef d'équipe, la veille)", [
     "Vérifier la liste de pré-déploiement avec chaque enquêteur : polygones du PSU et des segments sur la carte CAPI, segment 1 sur la fiche d'affectation, carte imprimée de secours, téléphone et batterie externe chargés, consentements en français et en otetela.",
-    "Quand deux enquêteurs partagent un PSU, donner à chacun un bloc de segments distinct, chacun travaillé par numéro croissant, et l'écrire avant le départ.",
    ]),
    ("Sur le terrain", [
     "Seul le superviseur terrain peut autoriser un segment sauté ou un changement d'ordre, et seulement après avoir informé le responsable qualité. L'enquêteur ne le décide jamais.",
